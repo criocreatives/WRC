@@ -1,0 +1,23 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Wadada Run Club//December 2026 Calendar//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:reggae-marathon-dec-06@updates.wadadarunclub.com
+DTSTAMP:20261202T200000Z
+SUMMARY:Reggae Marathon\, Half Marathon\, 10K & 5K
+DESCRIPTION:Community race listed in the Wadada Run Club calendar.\nRegg
+ ae Marathon\, Half Marathon\, 10K & 5K\nLocation: Kingston Waterfront\,
+  Downtown Kingston\nStarts: Half Marathon 5:45 AM\; 10K 5:55 AM\; 5K 6:
+ 00 AM\nMedals: Finisher medals for all distances\nDetails: https://www.
+ reggaemarathon.com/how-to-register/\nCalendar end time is a 60-minute p
+ laceholder\; the organiser did not provide a finish time.\nConfirm fina
+ l logistics and any changes with the organiser.
+LOCATION:Kingston Waterfront\, Downtown Kingston
+DTSTART:20261206T104500Z
+DTEND:20261206T114500Z
+URL:https://www.reggaemarathon.com/how-to-register/
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR
