@@ -1,0 +1,24 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Wadada Run Club//December 2026 Calendar//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:raise-the-roof-for-zion-5k-dec-05@updates.wadadarunclub.com
+DTSTAMP:20261202T200000Z
+SUMMARY:Raise the Roof for Zion 5K Run/Walk
+DESCRIPTION:Community race listed in the Wadada Run Club calendar.\nRais
+ e the Roof for Zion 5K Run/Walk\nLocation: Hopewell\, Hanover\nRace sta
+ rt: 6:00 AM\nMedals: Medal information not confirmed\nThe organiser lis
+ ts an event window beginning at 5:30 AM\; the supplied race start time 
+ is 6:00 AM.\nDetails: https://the-mcaj.org/event/hopewell-missionary-ch
+ urchs-5k-run-walk/\nCalendar end time is a 60-minute placeholder\; the 
+ organiser did not provide a finish time.\nConfirm final logistics and a
+ ny changes with the organiser.
+LOCATION:Hopewell\, Hanover
+DTSTART:20261205T110000Z
+DTEND:20261205T120000Z
+URL:https://the-mcaj.org/event/hopewell-missionary-churchs-5k-run-walk/
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR
