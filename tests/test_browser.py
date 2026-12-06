@@ -72,7 +72,10 @@ class WRCBrowserTests(unittest.TestCase):
 
     def test_calendar_archives_and_ios_downloads(self):
         page = self.visit("/calendar/")
-        self.assertEqual(page.locator(".section-head").count(), 3)
+        section_titles = page.locator(".section-head h2").all_inner_texts()
+        self.assertIn("Club Events", section_titles)
+        self.assertIn("Race Calendar", section_titles)
+        self.assertEqual(len(section_titles), len(set(section_titles)))
         for details in page.locator("details.past-events").all():
             details.locator("summary").click()
             self.assertTrue(details.evaluate("(node) => node.open"))
