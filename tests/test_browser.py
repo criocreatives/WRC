@@ -190,6 +190,60 @@ class WRCBrowserTests(unittest.TestCase):
         self.assertTrue(page.locator("#downloadPlanPdf").is_visible())
         self.assertTrue(page.locator("#printPlan").is_visible())
 
+    def test_race_day_carousel_layout_and_navigation(self):
+        for width in (390, 768, 1440):
+            with self.subTest(width=width):
+                self.page.set_viewport_size({"width": width, "height": 844})
+                page = self.visit("/race-day/reggae-marathon-2026/")
+                gallery = page.locator(".race-carousel")
+                track = gallery.locator(".carousel-track")
+                track.scroll_into_view_if_needed()
+                slides = gallery.locator(".carousel-slide")
+                self.assertEqual(slides.count(), 8)
+                self.assertEqual(gallery.locator(".carousel-dot").count(), 8)
+
+                def check_slide(index):
+                    self.assertEqual(gallery.locator(".carousel-slide.active").count(), 1)
+                    self.assertEqual(gallery.locator(".carousel-count").inner_text(), f"{index + 1} of 8")
+                    self.assertEqual(slides.nth(index).get_attribute("aria-hidden"), "false")
+                    self.assertEqual(gallery.locator(".carousel-dot.active").count(), 1)
+                    self.assertTrue(gallery.locator(".carousel-dot").nth(index).evaluate(
+                        "(el) => el.classList.contains('active')"))
+                    photo = slides.nth(index).locator(".photo-slot")
+                    bounds = photo.bounding_box()
+                    frame = track.bounding_box()
+                    self.assertIsNotNone(bounds)
+                    for key in ("x", "y"):
+                        self.assertLessEqual(abs(bounds[key] - frame[key] - 1), 1)
+                    for key in ("width", "height"):
+                        self.assertLessEqual(abs(bounds[key] - frame[key] + 2), 1)
+                    image = photo.locator("img")
+                    self.assertEqual(image.evaluate("(el) => getComputedStyle(el).objectFit"), "contain")
+                    image.scroll_into_view_if_needed()
+                    page.wait_for_function(
+                        "(i) => { const img = document.querySelectorAll('.carousel-slide img')[i]; return img.complete && img.naturalWidth > 0; }",
+                        arg=index)
+                    for selector in (".prev", ".next"):
+                        arrow = gallery.locator(selector).bounding_box()
+                        frame = track.bounding_box()
+                        self.assertLessEqual(abs(
+                            arrow["y"] + arrow["height"] / 2
+                            - frame["y"] - frame["height"] / 2), 1)
+
+                check_slide(0)
+                gallery.locator(".prev").click()
+                check_slide(7)
+                gallery.locator(".next").click()
+                check_slide(0)
+                gallery.locator(".carousel-dot").nth(3).click()
+                check_slide(3)
+                gallery.locator(".next").press("ArrowRight")
+                check_slide(4)
+                gallery.locator(".prev").press("ArrowLeft")
+                check_slide(3)
+                self.assertLessEqual(page.evaluate(
+                    "() => document.documentElement.scrollWidth - innerWidth"), 1)
+
     def test_standalone_report_charts_render(self):
         page = self.visit("/events/2026-11-05-speedwork/")
         self.assertEqual(page.locator(".wrc-global-nav").count(), 0)
