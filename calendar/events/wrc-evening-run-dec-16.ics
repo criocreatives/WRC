@@ -5,16 +5,16 @@ CALSCALE:GREGORIAN
 METHOD:PUBLISH
 BEGIN:VEVENT
 UID:wrc-evening-run-dec-16@updates.wadadarunclub.com
-DTSTAMP:20261202T200000Z
+DTSTAMP:20261215T133100Z
+SEQUENCE:1
 SUMMARY:WRC - Evening Run
-DESCRIPTION:Wadada Run Club calendar event.\nEvening Run\nLocation: Eman
- cipation Park\nMeet up: 5:45 PM\nBeginner-friendly\; run at your own pa
- ce.\nCalendar end time is a 60-minute placeholder\; the organiser did n
- ot provide a finish time.\nConfirm final logistics and any changes with
-  the organiser.
-LOCATION:Emancipation Park
-DTSTART:20261216T224500Z
-DTEND:20261216T234500Z
+DESCRIPTION:Wadada Run Club calendar event.\nEvening Run\nLocation: UWI Mon
+ a\nMeet up: 6:15 PM\nBeginner-friendly\; run at your own pace.\nCalendar e
+ nd time is a 60-minute placeholder\; the organiser did not provide a finis
+ h time.\nConfirm final logistics and any changes with the organiser.
+LOCATION:UWI Mona
+DTSTART:20261216T231500Z
+DTEND:20261217T001500Z
 STATUS:CONFIRMED
 END:VEVENT
 END:VCALENDAR
